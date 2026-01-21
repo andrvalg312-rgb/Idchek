@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Мой ID</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    body { font-family: system-ui, sans-serif; padding: 16px; }
+    .box { padding: 12px; border: 1px solid #ddd; border-radius: 12px; }
+    button { padding: 10px 14px; border-radius: 10px; border: 0; }
+  </style>
+</head>
+<body>
+  <h3>Показать мой Telegram ID</h3>
+  <div class="box" id="out">Нажми кнопку</div>
+  <br />
+  <button id="btn">Показать</button>
+
+  <script>
+    const tg = window.Telegram.WebApp;
+    tg.ready();
+
+    document.getElementById("btn").onclick = () => {
+      const u = tg.initDataUnsafe?.user;
+      if (!u) {
+        document.getElementById("out").textContent =
+          "Не вижу user. Открой это как Mini App из Telegram (через бота).";
+        return;
+      }
+      document.getElementById("out").textContent =
+        `ID: ${u.id} | Ник: ${u.username ?? "(нет)"} | Имя: ${u.first_name ?? ""}`;
+    };
+  </script>
+</body>
+</html>
